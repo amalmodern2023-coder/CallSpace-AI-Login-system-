@@ -5,6 +5,9 @@
   <title>CollabSpace AI — Smart Workspace & Analytics</title>
 
   <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
     :root {
       --bg-canvas: #dfe5ee;
       --surface-light: #ffffff;
@@ -18,6 +21,8 @@
       --text-light: #f8fafc;
       --accent-indigo: #3730a3;
       --accent-blue: #2563eb;
+      --border-subtle: #e2e8f0;
+      --border-input: #cbd5e1;
       --radius-lg: 18px;
       --radius-md: 14px;
       --radius-sm: 10px;
@@ -47,6 +52,9 @@
       max-width: 1220px;
     }
 
+    /* ==========================================================================
+       2. AUTHENTICATION LAYOUT & FORMS
+       ========================================================================== */
     .login-card {
       display: grid;
       grid-template-columns: 1fr 1.05fr;
@@ -88,6 +96,10 @@
       margin-bottom: 8px;
     }
 
+    .login-title--compact {
+      font-size: 27px;
+    }
+
     .login-subtitle {
       font-size: 14px;
       color: var(--text-muted);
@@ -113,7 +125,7 @@
       height: 44px;
       padding: 0 14px;
       border-radius: var(--radius-sm);
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border-input);
       background: var(--surface-soft);
       font-size: 14px;
       color: var(--text-main);
@@ -124,6 +136,10 @@
     .form-input:focus {
       border-color: var(--accent-indigo);
       background: var(--surface-light);
+    }
+
+    .form-input--password {
+      padding-right: 54px;
     }
 
     .save-row {
@@ -155,7 +171,7 @@
       align-items: center;
       gap: 6px;
       background: var(--surface-soft);
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border-input);
       border-radius: 999px;
       padding: 3px 8px 3px 10px;
       font-size: 11.5px;
@@ -243,14 +259,14 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: #e2e8f0;
+      background: var(--border-subtle);
     }
 
     .google-btn {
       width: 100%;
       height: 44px;
       border-radius: var(--radius-sm);
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border-input);
       background: var(--surface-light);
       color: var(--text-main);
       font-size: 13.5px;
@@ -305,7 +321,7 @@
       width: 100%;
       height: 40px;
       border-radius: var(--radius-sm);
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border-input);
       background: var(--surface-soft);
       color: #334155;
       font-size: 13px;
@@ -332,6 +348,19 @@
       margin-bottom: 14px;
     }
 
+    .boundary-card {
+      max-width: 520px;
+      margin: 40px auto;
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: var(--surface-light);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     .login-footer {
       text-align: center;
       font-size: 13px;
@@ -343,6 +372,9 @@
       text-decoration: none;
     }
 
+    /* ==========================================================================
+       3. ANALYTICAL SHOWCASE & RADAR CHART
+       ========================================================================== */
     .showcase-panel {
       padding: 26px;
       background:
@@ -372,6 +404,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .radar-svg-fallback {
+      width: 100%;
+      height: 100%;
+      max-height: 320px;
     }
 
     .efficiency-badge {
@@ -481,6 +519,9 @@
       margin-top: 14px;
     }
 
+    /* ==========================================================================
+       4. WORKSPACE DASHBOARD, TABLES & NAVIGATION
+       ========================================================================== */
     .dashboard-card {
       background: var(--surface-light);
       border-radius: var(--radius-lg);
@@ -499,10 +540,20 @@
       gap: 12px;
     }
 
+    .dashboard-title {
+      font-size: 22px;
+    }
+
+    .dashboard-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
     .btn-outline {
       padding: 8px 16px;
       border-radius: 8px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border-input);
       background: var(--surface-light);
       font-weight: 600;
       cursor: pointer;
@@ -512,8 +563,19 @@
       background: var(--surface-soft);
     }
 
+    .btn-outline--compact {
+      height: 36px;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+
+    .btn-outline--xs {
+      padding: 2px 8px;
+      font-size: 11px;
+    }
+
     .projects-card {
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 16px;
       background: var(--surface-light);
@@ -526,6 +588,32 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
+    }
+
+    .section-heading {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading--flush {
+      font-size: 16px;
+    }
+
+    .efficiency-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .efficiency-slider {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .efficiency-number-input {
+      width: 84px;
+      height: 38px;
     }
 
     .projects-table {
@@ -544,7 +632,7 @@
 
     .projects-table th {
       color: var(--text-muted);
-      border-bottom-color: #e2e8f0;
+      border-bottom-color: var(--border-subtle);
     }
 
     .nowrap-cell {
@@ -555,7 +643,7 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--border-subtle);
       padding-bottom: 12px;
       scrollbar-width: none;
     }
@@ -567,7 +655,7 @@
     .nav-tab-btn {
       padding: 8px 16px;
       border-radius: 8px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-subtle);
       background: var(--surface-soft);
       color: var(--text-muted);
       font-size: 13.5px;
@@ -584,6 +672,9 @@
       color: var(--text-light);
     }
 
+    /* ==========================================================================
+       5. TASKS KANBAN BOARD
+       ========================================================================== */
     .api-status-pill {
       display: inline-flex;
       align-items: center;
@@ -598,8 +689,8 @@
     }
 
     .tasks-board-shell {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 18px;
       display: flex;
@@ -615,6 +706,25 @@
       gap: 12px;
     }
 
+    .tasks-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tasks-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .tasks-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
     .tasks-toolbar-actions {
       display: flex;
       align-items: center;
@@ -622,8 +732,20 @@
       flex-wrap: wrap;
     }
 
+    .tasks-toolbar-input {
+      width: 170px;
+      height: 36px;
+      font-size: 12.5px;
+    }
+
+    .tasks-toolbar-select {
+      width: 105px;
+      height: 36px;
+      font-size: 12.5px;
+    }
+
     .tasks-add-btn {
-      background: #2563eb;
+      background: var(--accent-blue);
       color: #ffffff;
       border: none;
       border-radius: 8px;
@@ -649,7 +771,7 @@
 
     .kanban-col {
       background: #f1f5f9;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 12px;
       display: flex;
@@ -662,8 +784,8 @@
 
     .kanban-col.drag-over {
       background: #eff6ff;
-      border-color: #2563eb;
-      box-shadow: inset 0 0 0 1px #2563eb;
+      border-color: var(--accent-blue);
+      box-shadow: inset 0 0 0 1px var(--accent-blue);
     }
 
     .kanban-col-header {
@@ -674,11 +796,11 @@
       font-weight: 700;
       color: #1e293b;
       padding-bottom: 6px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .kanban-count {
-      background: #e2e8f0;
+      background: var(--border-subtle);
       color: #334155;
       font-size: 11px;
       padding: 2px 7px;
@@ -687,7 +809,7 @@
 
     .task-card-v2 {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-subtle);
       border-radius: 10px;
       overflow: hidden;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
@@ -722,7 +844,7 @@
     .task-card-title {
       font-size: 13px;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--text-main);
       line-height: 1.35;
     }
 
@@ -732,7 +854,7 @@
       justify-content: space-between;
       gap: 6px;
       font-size: 11.5px;
-      color: #64748b;
+      color: var(--text-muted);
     }
 
     .priority-pill {
@@ -769,7 +891,12 @@
       padding-top: 6px;
       border-top: 1px solid #f1f5f9;
       font-size: 11px;
-      color: #64748b;
+      color: var(--text-muted);
+    }
+
+    .task-done-badge {
+      color: #15803d;
+      font-weight: 700;
     }
 
     .avatar-stack {
@@ -797,30 +924,50 @@
       margin-left: 0;
     }
 
+    .avatar-circle--msg {
+      width: 28px;
+      height: 28px;
+      margin-left: 0;
+    }
+
+    /* ==========================================================================
+       6. CHATS & REPORTS VIEWS
+       ========================================================================== */
     .chats-window {
       display: grid;
       grid-template-columns: 310px 1fr;
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-md);
       overflow: hidden;
       background: #ffffff;
       min-height: 460px;
     }
 
     .chats-sidebar {
-      border-right: 1px solid #e2e8f0;
-      background: #f8fafc;
+      border-right: 1px solid var(--border-subtle);
+      background: var(--surface-soft);
       display: flex;
       flex-direction: column;
     }
 
     .chats-sidebar-top {
       padding: 14px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--border-subtle);
       background: #ffffff;
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    .chats-search-input {
+      height: 36px;
+      font-size: 12.5px;
+    }
+
+    .chats-sync-btn {
+      height: 32px;
+      font-size: 11.5px;
+      padding: 0 10px;
     }
 
     .chat-room-list {
@@ -847,7 +994,7 @@
     }
 
     .chat-room-item.active {
-      background: #2563eb;
+      background: var(--accent-blue);
       color: #ffffff;
     }
 
@@ -859,6 +1006,10 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
+    }
+
+    .chat-room-info {
       min-width: 0;
     }
 
@@ -901,6 +1052,11 @@
       flex-shrink: 0;
     }
 
+    .room-status-dot {
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
     .unread-badge {
       background: #ef4444;
       color: #ffffff;
@@ -919,13 +1075,36 @@
 
     .chats-main-header {
       padding: 12px 18px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
       background: #ffffff;
+    }
+
+    .chats-header-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chats-header-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .chats-header-subtitle {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .channel-active-label {
+      font-size: 12px;
+      color: #15803d;
+      font-weight: 600;
     }
 
     .chats-thread {
@@ -935,7 +1114,7 @@
       flex-direction: column;
       gap: 14px;
       overflow-y: auto;
-      background: #f8fafc;
+      background: var(--surface-soft);
       max-height: 380px;
     }
 
@@ -963,17 +1142,17 @@
     .msg-row:not(.outgoing) .msg-bubble {
       background: #ffffff;
       color: #1e293b;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-subtle);
     }
 
     .msg-row.outgoing .msg-bubble {
-      background: #2563eb;
+      background: var(--accent-blue);
       color: #ffffff;
     }
 
     .msg-header-info {
       font-size: 11px;
-      color: #64748b;
+      color: var(--text-muted);
       margin-bottom: 4px;
     }
 
@@ -983,10 +1162,26 @@
 
     .chats-composer {
       padding: 12px 16px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border-subtle);
       display: flex;
       gap: 10px;
       background: #ffffff;
+    }
+
+    .chats-composer-input {
+      height: 40px;
+    }
+
+    .chats-send-btn {
+      width: 110px;
+      height: 40px;
+      margin-top: 0;
+    }
+
+    .reports-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     .kanban-grid-3 {
@@ -995,23 +1190,37 @@
       gap: 14px;
     }
 
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .kpi-recommendation {
+      margin-top: 6px;
+      color: var(--accent-blue);
+    }
+
+    /* ==========================================================================
+       7. RESPONSIVE BREAKPOINTS (CLEAN SPECIFICITY — NO !important)
+       ========================================================================== */
     @media (max-width: 860px) {
-      .login-card {
-        grid-template-columns: 1fr;
-      }
+      .login-card,
       .showcase-grid {
         grid-template-columns: 1fr;
       }
+
       .login-panel {
         padding: 24px;
       }
+
       .chats-window {
         grid-template-columns: 1fr;
         min-height: 420px;
       }
+
       .chats-sidebar {
         border-right: none;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid var(--border-subtle);
         max-height: 185px;
       }
     }
@@ -1021,85 +1230,108 @@
         padding: 10px;
         align-items: flex-start;
       }
+
       .login-panel {
         padding: 18px 16px;
       }
+
       .login-form-box {
         margin: 14px auto;
       }
+
       .login-title {
         font-size: 25px;
       }
+
       .showcase-panel {
         padding: 14px;
       }
+
       .radar-card {
         min-height: 255px;
         padding: 10px;
       }
+
       .dashboard-card {
         padding: 14px;
         gap: 14px;
         border-radius: 14px;
       }
-      .dashboard-header h1 {
-        font-size: 18px !important;
+
+      .dashboard-header .dashboard-title {
+        font-size: 18px;
       }
+
       .nav-tabs {
         flex-wrap: nowrap;
         overflow-x: auto;
         padding-bottom: 10px;
         gap: 6px;
       }
+
       .nav-tab-btn {
         padding: 8px 13px;
         font-size: 12.5px;
       }
+
       .projects-card {
         padding: 12px;
       }
+
       .projects-table {
         font-size: 12.5px;
       }
+
       .projects-table th,
       .projects-table td {
         padding: 8px 6px;
       }
+
       .tasks-board-shell {
         padding: 12px;
       }
+
       .tasks-toolbar-actions {
         width: 100%;
         flex-direction: column;
         align-items: stretch;
       }
-      .tasks-toolbar-actions .form-input,
-      .tasks-toolbar-actions .btn-outline,
+
+      .tasks-toolbar-actions .tasks-toolbar-input,
+      .tasks-toolbar-actions .tasks-toolbar-select,
+      .tasks-toolbar-actions .btn-outline--compact,
       .tasks-toolbar-actions .tasks-add-btn {
-        width: 100% !important;
+        width: 100%;
       }
+
       .kanban-grid-5 {
         grid-template-columns: repeat(5, minmax(245px, 1fr));
       }
+
       .kanban-col {
         min-height: 270px;
       }
+
       .chats-main-header {
         padding: 10px 12px;
       }
+
       .chats-thread {
         padding: 12px;
         max-height: 290px;
       }
+
       .msg-row {
         max-width: 92%;
       }
+
       .chats-composer {
         padding: 10px;
         gap: 8px;
       }
-      .chats-composer .btn-primary {
-        width: 82px !important;
+
+      .chats-composer .chats-send-btn {
+        width: 82px;
       }
     }
   </style>
@@ -1112,14 +1344,30 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 
   <script>
-    const API_BASE_URL = "https://collabspace.huma-volve.com";
-    const STORAGE_USER_KEY = "collabspace_active_user";
-    const STORAGE_TOKEN_KEY = "collabspace_auth_token";
-    const STORAGE_SAVED_EMAILS_KEY = "collabspace_saved_emails";
-    const STORAGE_EFFICIENCY_KEY = "collabspace_efficiency_score";
-
-    const APP_LINKS = Object.freeze({
-      documentation: "#documentation",
+    /* ==========================================================================
+       1. CONFIGURATION & SEED DATA
+       ========================================================================== */
+    const CONFIG = Object.freeze({
+      API_BASE_URL: "https://collabspace.huma-volve.com",
+      DEMO_PROVIDER_TAG: "google_demo_session",
+      STORAGE_KEYS: Object.freeze({
+        USER: "collabspace_active_user",
+        TOKEN: "collabspace_auth_token",
+        SAVED_EMAILS: "collabspace_saved_emails",
+        EFFICIENCY: "collabspace_efficiency_score",
+      }),
+      LINKS: Object.freeze({
+        DOCUMENTATION: "#documentation",
+      }),
+      TASK_COLUMNS: Object.freeze(["Backlog", "To Do", "In Progress", "Review", "Done"]),
+      NAV_TABS: Object.freeze([
+        { id: "dashboard", label: "Dashboard" },
+        { id: "projects", label: "Projects" },
+        { id: "tasks", label: "Tasks" },
+        { id: "chats", label: "Chats" },
+        { id: "meetings", label: "Meetings" },
+        { id: "reports", label: "Reports" },
+      ]),
     });
 
     const PERFORMANCE_AXES = Object.freeze([
@@ -1185,7 +1433,47 @@
       { id: "m-2", title: "Client Demo — CollabSpace AI", date: "Nov 28, 2026", time: "05:30 PM" },
     ]);
 
-    function calculateBusinessSummary(axes) {
+    /* ==========================================================================
+       2. DOMAIN HELPERS & STORAGE SERVICE
+       ========================================================================== */
+    function logWarning(context, error) {
+      if (window.console && typeof window.console.warn === "function") {
+        window.console.warn(`[CollabSpace] ${context}:`, resolveErrorMessage(error, "Unexpected warning"));
+      }
+    }
+
+    function resolveErrorMessage(error, fallback = "Something went wrong. Please try again.") {
+      if (!error) return fallback;
+      if (typeof error === "string" && error.trim()) return error.trim();
+      if (typeof error.message === "string" && error.message.trim()) return error.message.trim();
+      return fallback;
+    }
+
+    function getInitials(name, fallback = "CS") {
+      const letters = String(name || "")
+        .trim()
+        .split(/\s+/)
+        .map((part) => part[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+      return letters || fallback;
+    }
+
+    function formatDisplayNameFromEmail(email) {
+      const localPart = String(email || "").split("@")[0] || "Workspace User";
+      return localPart
+        .replace(/[._-]+/g, " ")
+        .replace(/\b\w/g, (ch) => ch.toUpperCase())
+        .trim() || "Workspace User";
+    }
+
+    function createDemoSessionRef(email) {
+      const seed = `${email || "guest"}_${Date.now().toString(36)}`;
+      return `demo_session_${seed.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+    }
+
+    function calculateBusinessSummary(axes, overrideEfficiency = null) {
       let sum = 0;
       let lowest = axes[0];
 
@@ -1197,98 +1485,110 @@
         }
       }
 
-      return {
-        efficiencyIndex: Math.round(sum / axes.length),
-        insightText: `Improve ${lowest.label.toLowerCase()}`,
-      };
-    }
+      const baselineIndex = Math.round(sum / axes.length);
+      const efficiencyIndex =
+        overrideEfficiency !== null && Number.isFinite(overrideEfficiency)
+          ? Math.max(0, Math.min(100, Math.round(overrideEfficiency)))
+          : baselineIndex;
 
-    function readSavedUser() {
-      try {
-        const raw = localStorage.getItem(STORAGE_USER_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch {
-        return null;
+      let insightText = `Improve ${lowest.label.toLowerCase()}`;
+      if (efficiencyIndex >= 92) {
+        insightText = `Maintain ${lowest.label.toLowerCase()} momentum`;
+      } else if (efficiencyIndex < 75) {
+        insightText = `Prioritize ${lowest.label.toLowerCase()} recovery`;
       }
+
+      return { efficiencyIndex, insightText };
     }
 
-    function saveUser(user) {
-      try {
-        if (user) {
-          localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(user));
-        } else {
-          localStorage.removeItem(STORAGE_USER_KEY);
+    const StorageService = {
+      getJson(key, fallback = null) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          logWarning(`Failed to read key "${key}"`, err);
+          return fallback;
         }
-      } catch {}
-    }
+      },
 
-    function readSavedToken() {
-      try {
-        return localStorage.getItem(STORAGE_TOKEN_KEY) || "";
-      } catch {
-        return "";
-      }
-    }
-
-    function saveToken(token) {
-      try {
-        if (token) {
-          localStorage.setItem(STORAGE_TOKEN_KEY, token);
-        } else {
-          localStorage.removeItem(STORAGE_TOKEN_KEY);
+      setJson(key, value) {
+        try {
+          if (value === null || value === undefined) {
+            localStorage.removeItem(key);
+          } else {
+            localStorage.setItem(key, JSON.stringify(value));
+          }
+        } catch (err) {
+          logWarning(`Failed to write key "${key}"`, err);
         }
-      } catch {}
-    }
+      },
+
+      getString(key, fallback = "") {
+        try {
+          return localStorage.getItem(key) || fallback;
+        } catch (err) {
+          logWarning(`Failed to read string "${key}"`, err);
+          return fallback;
+        }
+      },
+
+      setString(key, value) {
+        try {
+          if (!value) {
+            localStorage.removeItem(key);
+          } else {
+            localStorage.setItem(key, String(value));
+          }
+        } catch (err) {
+          logWarning(`Failed to write string "${key}"`, err);
+        }
+      },
+    };
+
+    const readSavedUser = () => StorageService.getJson(CONFIG.STORAGE_KEYS.USER, null);
+    const saveUser = (user) => StorageService.setJson(CONFIG.STORAGE_KEYS.USER, user);
+    const readSavedToken = () => StorageService.getString(CONFIG.STORAGE_KEYS.TOKEN, "");
+    const saveToken = (token) => StorageService.setString(CONFIG.STORAGE_KEYS.TOKEN, token);
 
     function readSavedEmails() {
-      try {
-        const raw = localStorage.getItem(STORAGE_SAVED_EMAILS_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
+      const list = StorageService.getJson(CONFIG.STORAGE_KEYS.SAVED_EMAILS, []);
+      return Array.isArray(list) ? list : [];
     }
 
     function saveEmailToSystem(email) {
       const clean = (email || "").trim().toLowerCase();
       if (!clean) return readSavedEmails();
-      try {
-        const current = readSavedEmails();
-        const next = [clean, ...current.filter((item) => item !== clean)].slice(0, 6);
-        localStorage.setItem(STORAGE_SAVED_EMAILS_KEY, JSON.stringify(next));
-        return next;
-      } catch {
-        return readSavedEmails();
-      }
+      const next = [clean, ...readSavedEmails().filter((item) => item !== clean)].slice(0, 6);
+      StorageService.setJson(CONFIG.STORAGE_KEYS.SAVED_EMAILS, next);
+      return next;
     }
 
     function removeSavedEmailFromSystem(email) {
       const target = (email || "").trim().toLowerCase();
-      try {
-        const next = readSavedEmails().filter((item) => item !== target);
-        localStorage.setItem(STORAGE_SAVED_EMAILS_KEY, JSON.stringify(next));
-        return next;
-      } catch {
-        return readSavedEmails();
-      }
+      const next = readSavedEmails().filter((item) => item !== target);
+      StorageService.setJson(CONFIG.STORAGE_KEYS.SAVED_EMAILS, next);
+      return next;
     }
 
     function readSavedEfficiency(fallbackValue) {
-      try {
-        const raw = localStorage.getItem(STORAGE_EFFICIENCY_KEY);
-        if (raw === null) return fallbackValue;
-        const num = Number(raw);
-        return Number.isFinite(num) ? Math.max(0, Math.min(100, num)) : fallbackValue;
-      } catch {
-        return fallbackValue;
-      }
+      const raw = StorageService.getString(CONFIG.STORAGE_KEYS.EFFICIENCY, "");
+      if (!raw) return fallbackValue;
+      const num = Number(raw);
+      return Number.isFinite(num) ? Math.max(0, Math.min(100, num)) : fallbackValue;
     }
 
-    function saveEfficiencyToSystem(value) {
-      try {
-        localStorage.setItem(STORAGE_EFFICIENCY_KEY, String(value));
-      } catch {}
+    const saveEfficiencyToSystem = (value) =>
+      StorageService.setString(CONFIG.STORAGE_KEYS.EFFICIENCY, String(value));
+
+    /* ==========================================================================
+       3. API CLIENT & WORKSPACE SERVICES
+       ========================================================================== */
+    function extractRows(res, nestedKey = "") {
+      if (Array.isArray(res?.data)) return res.data;
+      if (nestedKey && Array.isArray(res?.data?.[nestedKey])) return res.data[nestedKey];
+      if (Array.isArray(res?.data?.data)) return res.data.data;
+      return [];
     }
 
     async function requestApi(endpoint, { method = "GET", body = null, token = "" } = {}) {
@@ -1296,7 +1596,7 @@
       if (body !== null) headers["Content-Type"] = "application/json";
       if (token) headers.Authorization = `Bearer ${token}`;
 
-      const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      const response = await fetch(`${CONFIG.API_BASE_URL}${endpoint}`, {
         method,
         headers,
         body: body !== null ? JSON.stringify(body) : null,
@@ -1304,25 +1604,18 @@
 
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error(data.message || `Request failed (${response.status})`);
+        throw new Error(resolveErrorMessage(data, `Request failed (${response.status})`));
       }
       return data;
     }
 
     function extractAuthPayload(res, fallbackEmail = "", fallbackName = "") {
       const payload = res?.data && typeof res.data === "object" ? res.data : res || {};
-      const token =
-        payload.token ||
-        payload.access_token ||
-        res?.token ||
-        res?.access_token ||
-        "";
-      const user =
-        payload.user ||
-        res?.user || {
-          name: fallbackName || (fallbackEmail ? fallbackEmail.split("@")[0] : "Workspace User"),
-          email: fallbackEmail,
-        };
+      const token = payload.token || payload.access_token || res?.token || res?.access_token || "";
+      const user = payload.user || res?.user || {
+        name: fallbackName || (fallbackEmail ? fallbackEmail.split("@")[0] : "Workspace User"),
+        email: fallbackEmail,
+      };
       return { user, token };
     }
 
@@ -1337,33 +1630,35 @@
         return auth;
       } catch (err) {
         if (err instanceof TypeError) {
+          logWarning("Network fallback on login", err);
           return { user: { name: email.split("@")[0], email }, token: "" };
         }
-        throw err;
+        throw new Error(resolveErrorMessage(err, "Sign in failed. Please check your credentials."));
       }
     }
 
     async function loginWithGoogleCollection(typedEmail) {
       const chosenEmail = (typedEmail && typedEmail.trim()) || "demo.google@collabspace.ai";
+      const sessionRef = createDemoSessionRef(chosenEmail);
       try {
         const res = await requestApi("/api/v1/auth/social/google/callback", {
           method: "POST",
-          body: { token: "sample_google_access_token_here", email: chosenEmail },
+          body: { provider: CONFIG.DEMO_PROVIDER_TAG, session_ref: sessionRef, email: chosenEmail },
         });
         const auth = extractAuthPayload(res, chosenEmail);
         if (auth.token) saveToken(auth.token);
         return auth;
-      } catch {
-        const displayName = chosenEmail
-          .split("@")[0]
-          .replace(/[._-]+/g, " ")
-          .replace(/\b\w/g, (ch) => ch.toUpperCase());
+      } catch (err) {
+        logWarning("Using Google demo session fallback", err);
         await new Promise((resolve) => setTimeout(resolve, 200));
-        const mockToken = `mock_google_${btoa(chosenEmail).replace(/=+$/, "")}`;
-        saveToken(mockToken);
+        saveToken(sessionRef);
         return {
-          user: { name: displayName || "Google User", email: chosenEmail, provider: "google_mock" },
-          token: mockToken,
+          user: {
+            name: formatDisplayNameFromEmail(chosenEmail),
+            email: chosenEmail,
+            provider: CONFIG.DEMO_PROVIDER_TAG,
+          },
+          token: sessionRef,
         };
       }
     }
@@ -1385,9 +1680,10 @@
         return auth;
       } catch (err) {
         if (err instanceof TypeError) {
+          logWarning("Network fallback on register", err);
           return { user: { name: cleanName, email: cleanEmail }, token: "" };
         }
-        throw err;
+        throw new Error(resolveErrorMessage(err, "Could not create account."));
       }
     }
 
@@ -1403,27 +1699,31 @@
           body: { email: cleanEmail },
         });
         return { ok: true, message: res.message || `Password reset code sent to ${cleanEmail}.` };
-      } catch {
+      } catch (err) {
+        logWarning("Password reset fallback message", err);
         return { ok: true, message: `Password reset instructions prepared for ${cleanEmail}.` };
       }
     }
 
     async function fetchAuthenticatedProfile(token) {
-      if (!token) return null;
+      if (!token || String(token).startsWith("demo_session_")) return null;
       try {
         const res = await requestApi("/api/v1/auth/me", { method: "GET", token });
         const payload = res?.data && typeof res.data === "object" ? res.data : res;
         return payload?.user || payload || null;
-      } catch {
+      } catch (err) {
+        logWarning("Could not refresh profile", err);
         return null;
       }
     }
 
     async function logoutFromApi(token) {
-      if (!token) return;
+      if (!token || String(token).startsWith("demo_session_")) return;
       try {
         await requestApi("/api/v1/auth/logout", { method: "POST", token });
-      } catch {}
+      } catch (err) {
+        logWarning("Remote logout skipped", err);
+      }
     }
 
     async function loadWorkspaceProjects(token) {
@@ -1433,12 +1733,7 @@
           method: "GET",
           token,
         });
-        const rows = Array.isArray(res.data)
-          ? res.data
-          : Array.isArray(res.data?.data)
-            ? res.data.data
-            : [];
-
+        const rows = extractRows(res);
         if (!rows.length) return INITIAL_PROJECTS;
 
         return rows.map((p, idx) => ({
@@ -1447,7 +1742,8 @@
           status: p.status || "In Progress",
           priority: p.priority || "Medium",
         }));
-      } catch {
+      } catch (err) {
+        logWarning("Fallback to initial projects", err);
         return INITIAL_PROJECTS;
       }
     }
@@ -1469,21 +1765,17 @@
       return "Medium";
     }
 
+    function getPriorityStripColor(priority) {
+      if (priority === "High") return "#2563eb";
+      if (priority === "Medium") return "#f59e0b";
+      return "#22c55e";
+    }
+
     async function loadUserTasksFromApi(token) {
       if (!token) return { items: INITIAL_TASKS, synced: false };
       try {
-        const res = await requestApi("/api/v1/auth/profile/tasks", {
-          method: "GET",
-          token,
-        });
-        const rows = Array.isArray(res.data)
-          ? res.data
-          : Array.isArray(res.data?.tasks)
-            ? res.data.tasks
-            : Array.isArray(res.data?.data)
-              ? res.data.data
-              : [];
-
+        const res = await requestApi("/api/v1/auth/profile/tasks", { method: "GET", token });
+        const rows = extractRows(res, "tasks");
         if (!rows.length) {
           return { items: INITIAL_TASKS, synced: true, emptyRemote: true };
         }
@@ -1492,12 +1784,6 @@
           const priority = normalizeTaskPriority(t.priority);
           const status = normalizeTaskStatus(t.status);
           const assigneeName = t.assignee?.name || t.assigned_to_name || "Assigned User";
-          const initials = assigneeName
-            .split(/\s+/)
-            .map((w) => w[0])
-            .join("")
-            .slice(0, 2)
-            .toUpperCase() || "US";
           return {
             id: String(t.id || `api-task-${idx}`),
             title: t.title || t.name || `Task #${idx + 1}`,
@@ -1505,14 +1791,15 @@
             status,
             priority,
             due: status === "Done" ? "Completed" : (t.due_date || t.deadline || "Sprint"),
-            stripColor: priority === "High" ? "#2563eb" : priority === "Medium" ? "#f59e0b" : "#22c55e",
-            initials: [initials],
+            stripColor: getPriorityStripColor(priority),
+            initials: [getInitials(assigneeName, "US")],
             fromApi: true,
           };
         });
 
         return { items: mapped, synced: true, emptyRemote: false };
-      } catch {
+      } catch (err) {
+        logWarning("Fallback to local tasks board", err);
         return { items: INITIAL_TASKS, synced: false };
       }
     }
@@ -1526,13 +1813,10 @@
         ...(projectId ? { project_id: projectId } : {}),
       };
       try {
-        const res = await requestApi("/api/v1/tasks", {
-          method: "POST",
-          token,
-          body: payload,
-        });
+        const res = await requestApi("/api/v1/tasks", { method: "POST", token, body: payload });
         return res?.data || res;
-      } catch {
+      } catch (err) {
+        logWarning("Task created locally only", err);
         return null;
       }
     }
@@ -1541,21 +1825,14 @@
       if (!token || !taskId) return false;
       const apiStatus = nextStatus.toLowerCase().replace(/\s+/g, "_");
       try {
-        await requestApi(`/api/v1/tasks/${taskId}`, {
-          method: "PUT",
-          token,
-          body: { status: apiStatus },
-        });
+        await requestApi(`/api/v1/tasks/${taskId}`, { method: "PUT", token, body: { status: apiStatus } });
         return true;
       } catch {
         try {
-          await requestApi(`/api/v1/tasks/${taskId}/status`, {
-            method: "PATCH",
-            token,
-            body: { status: apiStatus },
-          });
+          await requestApi(`/api/v1/tasks/${taskId}/status`, { method: "PATCH", token, body: { status: apiStatus } });
           return true;
-        } catch {
+        } catch (err) {
+          logWarning(`Task "${taskId}" status updated locally only`, err);
           return false;
         }
       }
@@ -1564,23 +1841,10 @@
     async function loadWorkspaceTeams(token) {
       if (!token) return { rooms: [], synced: false };
       try {
-        const res = await requestApi("/api/v1/teams?page=1&per_page=15", {
-          method: "GET",
-          token,
-        });
-        const rows = Array.isArray(res.data)
-          ? res.data
-          : Array.isArray(res.data?.data)
-            ? res.data.data
-            : [];
+        const res = await requestApi("/api/v1/teams?page=1&per_page=15", { method: "GET", token });
+        const rows = extractRows(res);
         const mapped = rows.map((t, idx) => {
           const name = t.name || `Team ${idx + 1}`;
-          const avatar = name
-            .split(/\s+/)
-            .map((w) => w[0])
-            .join("")
-            .slice(0, 2)
-            .toUpperCase() || "TM";
           return {
             id: `api-team-${t.id || idx}`,
             rawTeamId: t.id || null,
@@ -1588,12 +1852,13 @@
             subtitle: t.description || "Workspace Team",
             statusText: "online",
             unread: 0,
-            avatar,
+            avatar: getInitials(name, "TM"),
             fromApi: true,
           };
         });
         return { rooms: mapped, synced: true };
-      } catch {
+      } catch (err) {
+        logWarning("Fallback to default workspace channels", err);
         return { rooms: [], synced: false };
       }
     }
@@ -1607,20 +1872,21 @@
       for (let i = 0; i < endpoints.length; i += 1) {
         try {
           const res = await requestApi(endpoints[i], { method: "GET", token });
-          const rows = Array.isArray(res.data)
-            ? res.data
-            : Array.isArray(res.data?.data)
-              ? res.data.data
-              : [];
-          return rows.map((m, idx) => ({
-            id: String(m.id || `api-msg-${idx}`),
-            sender: m.sender?.name || m.user?.name || "Member",
-            avatar: (m.sender?.name || m.user?.name || "MB").slice(0, 2).toUpperCase(),
-            time: m.created_at || "Recent",
-            text: m.message || m.body || m.text || "",
-            outgoing: Boolean(m.is_mine),
-          }));
-        } catch {}
+          const rows = extractRows(res);
+          return rows.map((m, idx) => {
+            const senderName = m.sender?.name || m.user?.name || "Member";
+            return {
+              id: String(m.id || `api-msg-${idx}`),
+              sender: senderName,
+              avatar: getInitials(senderName, "MB"),
+              time: m.created_at || "Recent",
+              text: m.message || m.body || m.text || "",
+              outgoing: Boolean(m.is_mine),
+            };
+          });
+        } catch (err) {
+          logWarning(`Messages endpoint ${endpoints[i]} unavailable`, err);
+        }
       }
       return null;
     }
@@ -1639,13 +1905,18 @@
             body: { message: text, body: text },
           });
           return true;
-        } catch {}
+        } catch (err) {
+          logWarning(`Send message endpoint ${endpoints[i]} unavailable`, err);
+        }
       }
       return false;
     }
   </script>
 
   <script>
+    /* ==========================================================================
+       4. REACT UI COMPONENTS, ERROR BOUNDARY & BOOTSTRAP
+       ========================================================================== */
     (function bootCollabSpaceApp() {
       function startApp() {
         const ReactLib = window.React;
@@ -1662,6 +1933,49 @@
 
         const { useState, useEffect, useMemo, useRef, memo, createElement: h } = ReactLib;
 
+        /* --- Error Boundary --- */
+        class WorkspaceErrorBoundary extends ReactLib.Component {
+          constructor(props) {
+            super(props);
+            this.state = { hasError: false, message: "" };
+          }
+
+          static getDerivedStateFromError(error) {
+            return {
+              hasError: true,
+              message: resolveErrorMessage(error, "An unexpected rendering error occurred."),
+            };
+          }
+
+          componentDidCatch(error, info) {
+            logWarning("WorkspaceErrorBoundary caught an error", {
+              message: `${resolveErrorMessage(error)} (${info?.componentStack || ""})`,
+            });
+          }
+
+          render() {
+            if (this.state.hasError) {
+              return h(
+                "div",
+                { className: "boundary-card" },
+                h("h2", { className: "section-heading--flush" }, "Workspace Recovery"),
+                h("p", { className: "dashboard-subtitle" }, this.state.message),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "btn-primary",
+                    onClick: () => this.setState({ hasError: false, message: "" }),
+                  },
+                  "Reload Workspace View"
+                )
+              );
+            }
+            return this.props.children;
+          }
+        }
+
+        /* --- Shared Branding, Icons & Form Primitives --- */
         const BrandHeader = memo(function BrandHeader() {
           return h(
             "div",
@@ -1691,6 +2005,58 @@
           );
         });
 
+        function FormField({ id, name, label, type = "text", autoComplete, value, onChange, placeholder, children }) {
+          return h(
+            "div",
+            { className: "form-group" },
+            h("label", { htmlFor: id, className: "form-label" }, label),
+            h("input", {
+              id,
+              name: name || id,
+              type,
+              autoComplete,
+              className: "form-input",
+              value,
+              onChange,
+              placeholder,
+            }),
+            children || null
+          );
+        }
+
+        function PasswordField({ id, name = "password", label = "Password", value, onChange, placeholder = "••••••••••" }) {
+          const [visible, setVisible] = useState(false);
+          return h(
+            "div",
+            { className: "form-group" },
+            h("label", { htmlFor: id, className: "form-label" }, label),
+            h(
+              "div",
+              { className: "password-row" },
+              h("input", {
+                id,
+                name,
+                type: visible ? "text" : "password",
+                autoComplete: "current-password",
+                className: "form-input form-input--password",
+                value,
+                onChange,
+                placeholder,
+              }),
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "toggle-btn",
+                  onClick: () => setVisible((prev) => !prev),
+                },
+                visible ? "Hide" : "Show"
+              )
+            )
+          );
+        }
+
+        /* --- Analytics Radar & Showcase --- */
         const RadarChartComponent = memo(function RadarChartComponent({ axes, efficiencyIndex }) {
           const canvasRef = useRef(null);
           const chartRef = useRef(null);
@@ -1748,7 +2114,8 @@
                   plugins: { legend: { display: false }, tooltip: { enabled: true } },
                 },
               });
-            } catch {
+            } catch (err) {
+              logWarning("Radar chart fell back to SVG", err);
               setUseFallbackSvg(true);
             }
 
@@ -1767,7 +2134,8 @@
               chart.data.labels = axes.map((a) => [a.label, String(a.score)]);
               chart.data.datasets[0].data = axes.map((a) => a.score);
               chart.update("none");
-            } catch {
+            } catch (err) {
+              logWarning("Chart update fell back to SVG", err);
               setUseFallbackSvg(true);
             }
           }, [axes]);
@@ -1794,7 +2162,7 @@
             useFallbackSvg
               ? h(
                   "svg",
-                  { viewBox: "0 0 260 260", style: { width: "100%", height: "100%", maxHeight: "320px" } },
+                  { viewBox: "0 0 260 260", className: "radar-svg-fallback" },
                   [0.25, 0.5, 0.75, 1].map((lvl) =>
                     h("circle", {
                       key: lvl,
@@ -1898,10 +2266,26 @@
           );
         });
 
+        /* --- Auth Shell Wrapper --- */
+        function AuthSplitLayout({ axes, summary, children }) {
+          return h(
+            "div",
+            { className: "login-card" },
+            h(
+              "div",
+              { className: "login-panel" },
+              h(BrandHeader),
+              h("div", { className: "login-form-box" }, children),
+              h("div", { className: "login-footer" }, h("a", { href: CONFIG.LINKS.DOCUMENTATION }, "Documentation"))
+            ),
+            h(AnalyticalShowcaseComponent, { axes, summary })
+          );
+        }
+
+        /* --- Auth Views --- */
         function LoginComponent({ axes, summary, onLoginSuccess, onNavigate }) {
           const [email, setEmail] = useState(() => readSavedEmails()[0] || "");
           const [password, setPassword] = useState("");
-          const [showPassword, setShowPassword] = useState(false);
           const [saveEmailEnabled, setSaveEmailEnabled] = useState(true);
           const [savedEmails, setSavedEmails] = useState(readSavedEmails);
           const [loading, setLoading] = useState(false);
@@ -1928,7 +2312,7 @@
               });
               onLoginSuccess(authResult);
             } catch (err) {
-              setError(err.message || "Sign in failed. Please check your credentials.");
+              setError(resolveErrorMessage(err, "Sign in failed. Please check your credentials."));
             } finally {
               setLoading(false);
             }
@@ -1945,7 +2329,7 @@
               }
               onLoginSuccess(authResult);
             } catch (err) {
-              setError(err.message || "Google sign-in failed.");
+              setError(resolveErrorMessage(err, "Google sign-in failed."));
             } finally {
               setLoading(false);
             }
@@ -1960,155 +2344,117 @@
           };
 
           return h(
-            "div",
-            { className: "login-card" },
+            AuthSplitLayout,
+            { axes, summary },
+            h("h1", { className: "login-title" }, "Welcome Back"),
+            h("p", { className: "login-subtitle" }, "Sign in to continue to your workspace dashboard"),
+            error ? h("div", { className: "error-banner" }, error) : null,
             h(
-              "div",
-              { className: "login-panel" },
-              h(BrandHeader),
+              "form",
+              { onSubmit: handleSubmit },
               h(
-                "div",
-                { className: "login-form-box" },
-                h("h1", { className: "login-title" }, "Welcome Back"),
-                h("p", { className: "login-subtitle" }, "Sign in to continue to your workspace dashboard"),
-                error ? h("div", { className: "error-banner" }, error) : null,
+                FormField,
+                {
+                  id: "email",
+                  type: "email",
+                  label: "Email Address",
+                  autoComplete: "username email",
+                  value: email,
+                  onChange: (e) => setEmail(e.target.value),
+                  placeholder: "example@collab.ai",
+                },
                 h(
-                  "form",
-                  { onSubmit: handleSubmit },
+                  "div",
+                  { className: "save-row" },
                   h(
-                    "div",
-                    { className: "form-group" },
-                    h("label", { htmlFor: "email", className: "form-label" }, "Email Address"),
+                    "label",
+                    { className: "save-checkbox-label" },
                     h("input", {
-                      id: "email",
-                      name: "email",
-                      type: "email",
-                      autoComplete: "username email",
-                      className: "form-input",
-                      value: email,
-                      onChange: (e) => setEmail(e.target.value),
-                      placeholder: "example@collab.ai",
+                      type: "checkbox",
+                      checked: saveEmailEnabled,
+                      onChange: (e) => setSaveEmailEnabled(e.target.checked),
                     }),
-                    h(
+                    h("span", null, "Save email in system")
+                  ),
+                  savedEmails.length > 0 ? h("span", null, "Saved emails:") : null
+                ),
+                savedEmails.length > 0
+                  ? h(
                       "div",
-                      { className: "save-row" },
-                      h(
-                        "label",
-                        { className: "save-checkbox-label" },
-                        h("input", {
-                          type: "checkbox",
-                          checked: saveEmailEnabled,
-                          onChange: (e) => setSaveEmailEnabled(e.target.checked),
-                        }),
-                        h("span", null, "Save email in system")
-                      ),
-                      savedEmails.length > 0 ? h("span", null, "Saved emails:") : null
-                    ),
-                    savedEmails.length > 0
-                      ? h(
-                          "div",
-                          { className: "saved-emails-list" },
-                          savedEmails.map((savedItem) =>
-                            h(
-                              "span",
-                              { key: savedItem, className: "saved-email-chip" },
-                              h(
-                                "button",
-                                {
-                                  type: "button",
-                                  className: "saved-email-select",
-                                  onClick: () => setEmail(savedItem),
-                                },
-                                savedItem
-                              ),
-                              h(
-                                "button",
-                                {
-                                  type: "button",
-                                  className: "saved-email-remove",
-                                  title: "Remove saved email",
-                                  onClick: () => handleRemoveSavedEmail(savedItem),
-                                },
-                                "×"
-                              )
-                            )
+                      { className: "saved-emails-list" },
+                      savedEmails.map((savedItem) =>
+                        h(
+                          "span",
+                          { key: savedItem, className: "saved-email-chip" },
+                          h(
+                            "button",
+                            {
+                              type: "button",
+                              className: "saved-email-select",
+                              onClick: () => setEmail(savedItem),
+                            },
+                            savedItem
+                          ),
+                          h(
+                            "button",
+                            {
+                              type: "button",
+                              className: "saved-email-remove",
+                              title: "Remove saved email",
+                              onClick: () => handleRemoveSavedEmail(savedItem),
+                            },
+                            "×"
                           )
                         )
-                      : null
-                  ),
-                  h(
-                    "div",
-                    { className: "form-group" },
-                    h("label", { htmlFor: "password", className: "form-label" }, "Password"),
-                    h(
-                      "div",
-                      { className: "password-row" },
-                      h("input", {
-                        id: "password",
-                        name: "password",
-                        type: showPassword ? "text" : "password",
-                        autoComplete: "current-password",
-                        className: "form-input",
-                        style: { paddingRight: "54px" },
-                        value: password,
-                        onChange: (e) => setPassword(e.target.value),
-                        placeholder: "••••••••••",
-                      }),
-                      h(
-                        "button",
-                        {
-                          type: "button",
-                          className: "toggle-btn",
-                          onClick: () => setShowPassword((prev) => !prev),
-                        },
-                        showPassword ? "Hide" : "Show"
                       )
                     )
-                  ),
-                  h(
-                    "button",
-                    { type: "submit", className: "btn-primary", disabled: loading },
-                    loading ? "Signing In..." : "Sign In"
-                  ),
-                  h("div", { className: "divider-row" }, "or"),
-                  h(
-                    "button",
-                    {
-                      type: "button",
-                      className: "google-btn",
-                      disabled: loading,
-                      onClick: handleGoogleLogin,
-                    },
-                    h(GoogleIcon),
-                    h("span", null, "Continue with Google")
-                  ),
-                  h(
-                    "div",
-                    { className: "helper-links" },
-                    h(
-                      "button",
-                      {
-                        type: "button",
-                        className: "inline-action-link",
-                        onClick: () => onNavigate("forgot-password"),
-                      },
-                      "Forgot password?"
-                    ),
-                    h(
-                      "button",
-                      {
-                        type: "button",
-                        className: "inline-action-link",
-                        onClick: () => onNavigate("create-account"),
-                      },
-                      "Create account"
-                    )
-                  )
-                )
+                  : null
               ),
-              h("div", { className: "login-footer" }, h("a", { href: APP_LINKS.documentation }, "Documentation"))
-            ),
-            h(AnalyticalShowcaseComponent, { axes, summary })
+              h(PasswordField, {
+                id: "password",
+                value: password,
+                onChange: (e) => setPassword(e.target.value),
+              }),
+              h(
+                "button",
+                { type: "submit", className: "btn-primary", disabled: loading },
+                loading ? "Signing In..." : "Sign In"
+              ),
+              h("div", { className: "divider-row" }, "or"),
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "google-btn",
+                  disabled: loading,
+                  onClick: handleGoogleLogin,
+                },
+                h(GoogleIcon),
+                h("span", null, "Continue with Google")
+              ),
+              h(
+                "div",
+                { className: "helper-links" },
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "inline-action-link",
+                    onClick: () => onNavigate("forgot-password"),
+                  },
+                  "Forgot password?"
+                ),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "inline-action-link",
+                    onClick: () => onNavigate("create-account"),
+                  },
+                  "Create account"
+                )
+              )
+            )
           );
         }
 
@@ -2129,49 +2475,33 @@
           };
 
           return h(
-            "div",
-            { className: "login-card" },
+            AuthSplitLayout,
+            { axes, summary },
+            h("h1", { className: "login-title login-title--compact" }, "Forgot Password"),
+            h("p", { className: "login-subtitle" }, "Enter your email address to receive a reset link"),
+            feedback ? h("div", { className: feedback.ok ? "info-banner" : "error-banner" }, feedback.message) : null,
+            h(
+              "form",
+              { onSubmit: handleResetSubmit },
+              h(FormField, {
+                id: "reset-email",
+                type: "email",
+                label: "Email Address",
+                value: email,
+                onChange: (e) => setEmail(e.target.value),
+                placeholder: "example@collab.ai",
+              }),
+              h(
+                "button",
+                { type: "submit", className: "btn-primary", disabled: loading },
+                loading ? "Sending..." : "Send Reset Link"
+              )
+            ),
             h(
               "div",
-              { className: "login-panel" },
-              h(BrandHeader),
-              h(
-                "div",
-                { className: "login-form-box" },
-                h("h1", { className: "login-title", style: { fontSize: "27px" } }, "Forgot Password"),
-                h("p", { className: "login-subtitle" }, "Enter your email address to receive a reset link"),
-                feedback ? h("div", { className: feedback.ok ? "info-banner" : "error-banner" }, feedback.message) : null,
-                h(
-                  "form",
-                  { onSubmit: handleResetSubmit },
-                  h(
-                    "div",
-                    { className: "form-group" },
-                    h("label", { htmlFor: "reset-email", className: "form-label" }, "Email Address"),
-                    h("input", {
-                      id: "reset-email",
-                      type: "email",
-                      className: "form-input",
-                      value: email,
-                      onChange: (e) => setEmail(e.target.value),
-                      placeholder: "example@collab.ai",
-                    })
-                  ),
-                  h(
-                    "button",
-                    { type: "submit", className: "btn-primary", disabled: loading },
-                    loading ? "Sending..." : "Send Reset Link"
-                  )
-                ),
-                h(
-                  "div",
-                  { className: "secondary-actions" },
-                  h("button", { type: "button", className: "back-link-btn", onClick: onBackToLogin }, "Back to Sign In")
-                )
-              ),
-              h("div", { className: "login-footer" }, h("a", { href: APP_LINKS.documentation }, "Documentation"))
-            ),
-            h(AnalyticalShowcaseComponent, { axes, summary })
+              { className: "secondary-actions" },
+              h("button", { type: "button", className: "back-link-btn", onClick: onBackToLogin }, "Back to Sign In")
+            )
           );
         }
 
@@ -2193,87 +2523,60 @@
               }
               onAccountCreated(authResult);
             } catch (err) {
-              setError(err.message || "Could not create account.");
+              setError(resolveErrorMessage(err, "Could not create account."));
             } finally {
               setLoading(false);
             }
           };
 
           return h(
-            "div",
-            { className: "login-card" },
+            AuthSplitLayout,
+            { axes, summary },
+            h("h1", { className: "login-title login-title--compact" }, "Create Account"),
+            h("p", { className: "login-subtitle" }, "Create your CollabSpace AI workspace account"),
+            error ? h("div", { className: "error-banner" }, error) : null,
+            h(
+              "form",
+              { onSubmit: handleCreateSubmit },
+              h(FormField, {
+                id: "signup-name",
+                type: "text",
+                label: "Full Name",
+                value: fullName,
+                onChange: (e) => setFullName(e.target.value),
+                placeholder: "Your Name",
+              }),
+              h(FormField, {
+                id: "signup-email",
+                type: "email",
+                label: "Email Address",
+                value: email,
+                onChange: (e) => setEmail(e.target.value),
+                placeholder: "example@collab.ai",
+              }),
+              h(PasswordField, {
+                id: "signup-password",
+                label: "Password",
+                value: password,
+                onChange: (e) => setPassword(e.target.value),
+                placeholder: "At least 6 characters",
+              }),
+              h(
+                "button",
+                { type: "submit", className: "btn-primary", disabled: loading },
+                loading ? "Creating Account..." : "Create Account"
+              )
+            ),
             h(
               "div",
-              { className: "login-panel" },
-              h(BrandHeader),
-              h(
-                "div",
-                { className: "login-form-box" },
-                h("h1", { className: "login-title", style: { fontSize: "27px" } }, "Create Account"),
-                h("p", { className: "login-subtitle" }, "Create your CollabSpace AI workspace account"),
-                error ? h("div", { className: "error-banner" }, error) : null,
-                h(
-                  "form",
-                  { onSubmit: handleCreateSubmit },
-                  h(
-                    "div",
-                    { className: "form-group" },
-                    h("label", { htmlFor: "signup-name", className: "form-label" }, "Full Name"),
-                    h("input", {
-                      id: "signup-name",
-                      type: "text",
-                      className: "form-input",
-                      value: fullName,
-                      onChange: (e) => setFullName(e.target.value),
-                      placeholder: "Your Name",
-                    })
-                  ),
-                  h(
-                    "div",
-                    { className: "form-group" },
-                    h("label", { htmlFor: "signup-email", className: "form-label" }, "Email Address"),
-                    h("input", {
-                      id: "signup-email",
-                      type: "email",
-                      className: "form-input",
-                      value: email,
-                      onChange: (e) => setEmail(e.target.value),
-                      placeholder: "example@collab.ai",
-                    })
-                  ),
-                  h(
-                    "div",
-                    { className: "form-group" },
-                    h("label", { htmlFor: "signup-password", className: "form-label" }, "Password"),
-                    h("input", {
-                      id: "signup-password",
-                      type: "password",
-                      className: "form-input",
-                      value: password,
-                      onChange: (e) => setPassword(e.target.value),
-                      placeholder: "At least 6 characters",
-                    })
-                  ),
-                  h(
-                    "button",
-                    { type: "submit", className: "btn-primary", disabled: loading },
-                    loading ? "Creating Account..." : "Create Account"
-                  )
-                ),
-                h(
-                  "div",
-                  { className: "secondary-actions" },
-                  h("button", { type: "button", className: "back-link-btn", onClick: onBackToLogin }, "Back to Sign In")
-                )
-              ),
-              h("div", { className: "login-footer" }, h("a", { href: APP_LINKS.documentation }, "Documentation"))
-            ),
-            h(AnalyticalShowcaseComponent, { axes, summary })
+              { className: "secondary-actions" },
+              h("button", { type: "button", className: "back-link-btn", onClick: onBackToLogin }, "Back to Sign In")
+            )
           );
         }
 
+        /* --- Workspace Views --- */
         function TasksView({ tasks, apiStatus, onSyncTasks, onMoveTask, onAddTask }) {
-          const columns = ["Backlog", "To Do", "In Progress", "Review", "Done"];
           const [query, setQuery] = useState("");
           const [newTitle, setNewTitle] = useState("");
           const [newPriority, setNewPriority] = useState("High");
@@ -2312,20 +2615,14 @@
 
           const handleDragOverCol = (e, col) => {
             e.preventDefault();
-            if (e.dataTransfer) {
-              e.dataTransfer.dropEffect = "move";
-            }
-            if (dragOverCol !== col) {
-              setDragOverCol(col);
-            }
+            if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+            if (dragOverCol !== col) setDragOverCol(col);
           };
 
           const handleDropOnCol = (e, targetCol) => {
             e.preventDefault();
             const taskId = draggedTaskId || (e.dataTransfer ? e.dataTransfer.getData("text/plain") : "");
-            if (taskId) {
-              onMoveTask(taskId, targetCol);
-            }
+            if (taskId) onMoveTask(taskId, targetCol);
             setDraggedTaskId(null);
             setDragOverCol(null);
           };
@@ -2346,13 +2643,13 @@
                 null,
                 h(
                   "div",
-                  { style: { display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" } },
-                  h("h3", { style: { fontSize: "18px", fontWeight: "700", color: "#0f172a" } }, "Tasks Management"),
+                  { className: "tasks-title-row" },
+                  h("h3", { className: "tasks-title" }, "Tasks Management"),
                   h("span", { className: "api-status-pill" }, apiStatus || "API: /auth/profile/tasks")
                 ),
                 h(
                   "p",
-                  { style: { fontSize: "12.5px", color: "#64748b", marginTop: "3px" } },
+                  { className: "tasks-hint" },
                   "Drag and drop cards across columns or sync directly with the Back-End"
                 )
               ),
@@ -2361,21 +2658,19 @@
                 { onSubmit: handleQuickAdd, className: "tasks-toolbar-actions" },
                 h(
                   "button",
-                  { type: "button", className: "btn-outline", style: { height: "36px", padding: "0 12px", fontSize: "12px" }, onClick: onSyncTasks },
+                  { type: "button", className: "btn-outline btn-outline--compact", onClick: onSyncTasks },
                   "Sync Tasks API"
                 ),
                 h("input", {
                   type: "text",
-                  className: "form-input",
-                  style: { width: "170px", height: "36px", fontSize: "12.5px" },
+                  className: "form-input tasks-toolbar-input",
                   placeholder: "Filter or search tasks...",
                   value: query,
                   onChange: (e) => setQuery(e.target.value),
                 }),
                 h("input", {
                   type: "text",
-                  className: "form-input",
-                  style: { width: "170px", height: "36px", fontSize: "12.5px" },
+                  className: "form-input tasks-toolbar-input",
                   placeholder: "New task title...",
                   value: newTitle,
                   onChange: (e) => setNewTitle(e.target.value),
@@ -2383,8 +2678,7 @@
                 h(
                   "select",
                   {
-                    className: "form-input",
-                    style: { width: "105px", height: "36px", fontSize: "12.5px" },
+                    className: "form-input tasks-toolbar-select",
                     value: newPriority,
                     onChange: (e) => setNewPriority(e.target.value),
                   },
@@ -2398,9 +2692,9 @@
             h(
               "div",
               { className: "kanban-grid-5" },
-              columns.map((col, colIdx) => {
+              CONFIG.TASK_COLUMNS.map((col, colIdx) => {
                 const colTasks = filteredTasks.filter((t) => t.status === col);
-                const nextCol = columns[colIdx + 1];
+                const nextCol = CONFIG.TASK_COLUMNS[colIdx + 1];
                 const isOver = dragOverCol === col;
 
                 return h(
@@ -2461,13 +2755,12 @@
                                 "button",
                                 {
                                   type: "button",
-                                  className: "btn-outline nowrap-cell",
-                                  style: { padding: "2px 8px", fontSize: "11px" },
+                                  className: "btn-outline btn-outline--xs nowrap-cell",
                                   onClick: () => onMoveTask(task.id, nextCol),
                                 },
                                 `${nextCol} →`
                               )
-                            : h("span", { style: { color: "#15803d", fontWeight: "700" } }, "Done ✓")
+                            : h("span", { className: "task-done-badge" }, "Done ✓")
                         )
                       )
                     );
@@ -2520,8 +2813,7 @@
                 { className: "chats-sidebar-top" },
                 h("input", {
                   type: "text",
-                  className: "form-input",
-                  style: { height: "36px", fontSize: "12.5px" },
+                  className: "form-input chats-search-input",
                   placeholder: "Search Chats & Teams...",
                   value: searchRoom,
                   onChange: (e) => setSearchRoom(e.target.value),
@@ -2530,8 +2822,7 @@
                   "button",
                   {
                     type: "button",
-                    className: "btn-outline",
-                    style: { height: "32px", fontSize: "11.5px", padding: "0 10px" },
+                    className: "btn-outline chats-sync-btn",
                     onClick: onSyncTeams,
                   },
                   "Sync Teams (/api/v1/teams)"
@@ -2556,7 +2847,7 @@
                       h("div", { className: "room-avatar" }, room.avatar),
                       h(
                         "div",
-                        { style: { minWidth: 0 } },
+                        { className: "chat-room-info" },
                         h("div", { className: "chat-room-name" }, room.name),
                         h("div", { className: "chat-room-sub" }, room.subtitle)
                       )
@@ -2564,7 +2855,7 @@
                     h(
                       "div",
                       { className: "chat-room-meta" },
-                      h("span", { style: { fontSize: "10.5px", fontWeight: "600" } }, `● ${room.statusText}`),
+                      h("span", { className: "room-status-dot" }, `● ${room.statusText}`),
                       room.unread > 0 ? h("span", { className: "unread-badge" }, room.unread) : null
                     )
                   );
@@ -2579,16 +2870,16 @@
                 { className: "chats-main-header" },
                 h(
                   "div",
-                  { style: { display: "flex", alignItems: "center", gap: "10px" } },
+                  { className: "chats-header-identity" },
                   h("div", { className: "room-avatar" }, activeRoom.avatar),
                   h(
                     "div",
                     null,
-                    h("div", { style: { fontSize: "14.5px", fontWeight: "700", color: "#0f172a" } }, activeRoom.name),
-                    h("div", { style: { fontSize: "11.5px", color: "#64748b" } }, teamsApiStatus || "CollabSpace AI Workspace")
+                    h("div", { className: "chats-header-title" }, activeRoom.name),
+                    h("div", { className: "chats-header-subtitle" }, teamsApiStatus || "CollabSpace AI Workspace")
                   )
                 ),
-                h("span", { style: { fontSize: "12px", color: "#15803d", fontWeight: "600" } }, "● Active Channel")
+                h("span", { className: "channel-active-label" }, "● Active Channel")
               ),
               h(
                 "div",
@@ -2597,7 +2888,7 @@
                   h(
                     "div",
                     { key: msg.id, className: `msg-row ${msg.outgoing ? "outgoing" : ""}` },
-                    h("div", { className: "avatar-circle", style: { width: "28px", height: "28px", marginLeft: 0 } }, msg.avatar),
+                    h("div", { className: "avatar-circle avatar-circle--msg" }, msg.avatar),
                     h(
                       "div",
                       null,
@@ -2612,15 +2903,14 @@
                 { onSubmit: handleSend, className: "chats-composer" },
                 h("input", {
                   type: "text",
-                  className: "form-input",
-                  style: { height: "40px" },
+                  className: "form-input chats-composer-input",
                   value: draft,
                   onChange: (e) => setDraft(e.target.value),
                   placeholder: `Message #${activeRoom.name}...`,
                 }),
                 h(
                   "button",
-                  { type: "submit", className: "btn-primary", style: { width: "110px", height: "40px", marginTop: 0 } },
+                  { type: "submit", className: "btn-primary chats-send-btn" },
                   "Send"
                 )
               )
@@ -2632,7 +2922,7 @@
           return h(
             "div",
             { className: "projects-card" },
-            h("h3", { style: { fontSize: "16px", marginBottom: "10px" } }, "Upcoming Meetings"),
+            h("h3", { className: "section-heading" }, "Upcoming Meetings"),
             h(
               "table",
               { className: "projects-table" },
@@ -2658,18 +2948,19 @@
           const completedCount = tasks.filter((t) => t.status === "Done").length;
           return h(
             "div",
-            { style: { display: "flex", flexDirection: "column", gap: "16px" } },
+            { className: "reports-layout" },
             h(
               "div",
               { className: "kanban-grid-3" },
-              h("div", { className: "projects-card" }, h("span", { style: { fontSize: "12px", color: "#64748b" } }, "Efficiency Index"), h("h2", null, `${summary.efficiencyIndex}%`)),
-              h("div", { className: "projects-card" }, h("span", { style: { fontSize: "12px", color: "#64748b" } }, "Completed Tasks"), h("h2", null, `${completedCount} / ${tasks.length}`)),
-              h("div", { className: "projects-card" }, h("span", { style: { fontSize: "12px", color: "#64748b" } }, "AI Recommendation"), h("h4", { style: { marginTop: "6px", color: "#2563eb" } }, summary.insightText))
+              h("div", { className: "projects-card" }, h("span", { className: "kpi-label" }, "Efficiency Index"), h("h2", null, `${summary.efficiencyIndex}%`)),
+              h("div", { className: "projects-card" }, h("span", { className: "kpi-label" }, "Completed Tasks"), h("h2", null, `${completedCount} / ${tasks.length}`)),
+              h("div", { className: "projects-card" }, h("span", { className: "kpi-label" }, "AI Recommendation"), h("h4", { className: "kpi-recommendation" }, summary.insightText))
             ),
             h(AnalyticalShowcaseComponent, { axes, summary })
           );
         }
 
+        /* --- Main Authenticated Workspace --- */
         const DashboardComponent = memo(function DashboardComponent({
           user,
           axes,
@@ -2727,15 +3018,6 @@
             syncTeamsNow();
           }, []);
 
-          const tabs = [
-            { id: "dashboard", label: "Dashboard" },
-            { id: "projects", label: "Projects" },
-            { id: "tasks", label: "Tasks" },
-            { id: "chats", label: "Chats" },
-            { id: "meetings", label: "Meetings" },
-            { id: "reports", label: "Reports" },
-          ];
-
           const handleMoveTask = (taskId, nextStatus) => {
             setTasks((prev) =>
               prev.map((t) =>
@@ -2744,17 +3026,10 @@
                   : t
               )
             );
-            const token = readSavedToken();
-            updateTaskStatusInApi(token, taskId, nextStatus);
+            updateTaskStatusInApi(readSavedToken(), taskId, nextStatus);
           };
 
           const handleAddTask = async ({ title, priority, status }) => {
-            const initials = (user.name || "CS")
-              .split(" ")
-              .map((part) => part[0])
-              .join("")
-              .slice(0, 2)
-              .toUpperCase();
             const tempId = `t-${Date.now()}`;
             const newTask = {
               id: tempId,
@@ -2763,14 +3038,13 @@
               status,
               priority,
               due: "3d left",
-              stripColor: priority === "High" ? "#2563eb" : priority === "Medium" ? "#f59e0b" : "#22c55e",
-              initials: [initials || "CS"],
+              stripColor: getPriorityStripColor(priority),
+              initials: [getInitials(user.name, "CS")],
             };
             setTasks((prev) => [newTask, ...prev]);
 
-            const token = readSavedToken();
             const firstProjectId = projects[0]?.id && !String(projects[0].id).startsWith("p-") ? projects[0].id : null;
-            const created = await createTaskInApi(token, { title, priority, status, projectId: firstProjectId });
+            const created = await createTaskInApi(readSavedToken(), { title, priority, status, projectId: firstProjectId });
             if (created && created.id) {
               setTasks((prev) => prev.map((t) => (t.id === tempId ? { ...t, id: String(created.id), fromApi: true } : t)));
             }
@@ -2779,20 +3053,13 @@
           const handleSelectRoom = async (room) => {
             setActiveRoomId(room.id);
             setRooms((prev) => prev.map((r) => (r.id === room.id ? { ...r, unread: 0 } : r)));
-            const token = readSavedToken();
-            const apiMsgs = await loadRoomMessagesFromApi(token, room);
+            const apiMsgs = await loadRoomMessagesFromApi(readSavedToken(), room);
             if (apiMsgs && apiMsgs.length) {
               setMessagesByRoom((prev) => ({ ...prev, [room.id]: apiMsgs }));
             }
           };
 
           const handleSendMessage = async (room, text) => {
-            const initials = (user.name || "ME")
-              .split(" ")
-              .map((part) => part[0])
-              .join("")
-              .slice(0, 2)
-              .toUpperCase();
             setMessagesByRoom((prev) => ({
               ...prev,
               [room.id]: [
@@ -2800,15 +3067,14 @@
                 {
                   id: `m-${Date.now()}`,
                   sender: user.name || "You",
-                  avatar: initials || "ME",
+                  avatar: getInitials(user.name, "ME"),
                   time: "Just now",
                   text,
                   outgoing: true,
                 },
               ],
             }));
-            const token = readSavedToken();
-            await sendRoomMessageToApi(token, room, text);
+            await sendRoomMessageToApi(readSavedToken(), room, text);
           };
 
           return h(
@@ -2820,15 +3086,15 @@
               h(
                 "div",
                 null,
-                h("h1", { style: { fontSize: "22px" } }, "CollabSpace AI Workspace"),
-                h("p", { style: { fontSize: "13px", color: "#64748b", marginTop: "4px" } }, `Signed in as ${user.name} (${user.email})`)
+                h("h1", { className: "dashboard-title" }, "CollabSpace AI Workspace"),
+                h("p", { className: "dashboard-subtitle" }, `Signed in as ${user.name} (${user.email})`)
               ),
               h("button", { type: "button", className: "btn-outline", onClick: onLogout }, "Sign Out")
             ),
             h(
               "div",
               { className: "nav-tabs" },
-              tabs.map((tab) =>
+              CONFIG.NAV_TABS.map((tab) =>
                 h(
                   "button",
                   {
@@ -2849,10 +3115,10 @@
                   h(
                     "div",
                     { className: "projects-card" },
-                    h("h3", { style: { fontSize: "16px", marginBottom: "10px" } }, "Live Center Efficiency Score"),
+                    h("h3", { className: "section-heading" }, "Live Center Efficiency Score"),
                     h(
                       "div",
-                      { style: { display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" } },
+                      { className: "efficiency-controls" },
                       h("button", { type: "button", className: "btn-outline", onClick: () => onEfficiencyChange(efficiencyScore - 5) }, "-5"),
                       h("input", {
                         type: "range",
@@ -2860,7 +3126,7 @@
                         max: 100,
                         value: efficiencyScore,
                         onChange: (e) => onEfficiencyChange(e.target.value),
-                        style: { flex: "1", minWidth: "140px" },
+                        className: "efficiency-slider",
                       }),
                       h("input", {
                         type: "number",
@@ -2868,8 +3134,7 @@
                         max: 100,
                         value: efficiencyScore,
                         onChange: (e) => onEfficiencyChange(e.target.value),
-                        className: "form-input",
-                        style: { width: "84px", height: "38px" },
+                        className: "form-input efficiency-number-input",
                       }),
                       h("button", { type: "button", className: "btn-outline", onClick: () => onEfficiencyChange(efficiencyScore + 5) }, "+5")
                     )
@@ -2883,7 +3148,7 @@
                   h(
                     "div",
                     { className: "projects-card-top" },
-                    h("h3", { style: { fontSize: "16px" } }, "Active Projects"),
+                    h("h3", { className: "section-heading--flush" }, "Active Projects"),
                     h(
                       "button",
                       { type: "button", className: "btn-outline", onClick: onRefreshProjects },
@@ -2935,22 +3200,21 @@
           );
         });
 
+        /* --- Root Application Controller --- */
         function App() {
           const [user, setUser] = useState(readSavedUser);
           const [token, setToken] = useState(readSavedToken);
           const [projects, setProjects] = useState(INITIAL_PROJECTS);
           const [page, setPage] = useState("login");
-          const initialSummary = useMemo(() => calculateBusinessSummary(PERFORMANCE_AXES), []);
+
+          const baselineSummary = useMemo(() => calculateBusinessSummary(PERFORMANCE_AXES), []);
           const [efficiencyScore, setEfficiencyScore] = useState(() =>
-            readSavedEfficiency(initialSummary.efficiencyIndex)
+            readSavedEfficiency(baselineSummary.efficiencyIndex)
           );
 
           const summary = useMemo(
-            () => ({
-              efficiencyIndex: efficiencyScore,
-              insightText: initialSummary.insightText,
-            }),
-            [efficiencyScore, initialSummary.insightText]
+            () => calculateBusinessSummary(PERFORMANCE_AXES, efficiencyScore),
+            [efficiencyScore]
           );
 
           const handleEfficiencyChange = (nextVal) => {
@@ -2961,9 +3225,7 @@
 
           const syncProjectsNow = () => {
             const activeToken = token || readSavedToken();
-            loadWorkspaceProjects(activeToken).then((apiProjects) => {
-              setProjects(apiProjects);
-            });
+            loadWorkspaceProjects(activeToken).then((apiProjects) => setProjects(apiProjects));
           };
 
           useEffect(() => {
@@ -2993,14 +3255,11 @@
           const handleAuthSuccess = ({ user: loggedInUser, token: authToken }) => {
             saveUser(loggedInUser);
             setUser(loggedInUser);
-            if (authToken) {
-              setToken(authToken);
-            }
+            if (authToken) setToken(authToken);
           };
 
           const handleLogout = async () => {
-            const activeToken = token || readSavedToken();
-            await logoutFromApi(activeToken);
+            await logoutFromApi(token || readSavedToken());
             saveUser(null);
             saveToken("");
             setUser(null);
@@ -3009,8 +3268,9 @@
             setPage("login");
           };
 
+          let currentView;
           if (user) {
-            return h(DashboardComponent, {
+            currentView = h(DashboardComponent, {
               user,
               axes: PERFORMANCE_AXES,
               summary,
@@ -3020,18 +3280,14 @@
               onRefreshProjects: syncProjectsNow,
               onLogout: handleLogout,
             });
-          }
-
-          if (page === "forgot-password") {
-            return h(ForgotPasswordView, {
+          } else if (page === "forgot-password") {
+            currentView = h(ForgotPasswordView, {
               axes: PERFORMANCE_AXES,
               summary,
               onBackToLogin: () => setPage("login"),
             });
-          }
-
-          if (page === "create-account") {
-            return h(CreateAccountView, {
+          } else if (page === "create-account") {
+            currentView = h(CreateAccountView, {
               axes: PERFORMANCE_AXES,
               summary,
               onAccountCreated: (authResult) => {
@@ -3040,14 +3296,16 @@
               },
               onBackToLogin: () => setPage("login"),
             });
+          } else {
+            currentView = h(LoginComponent, {
+              axes: PERFORMANCE_AXES,
+              summary,
+              onLoginSuccess: handleAuthSuccess,
+              onNavigate: setPage,
+            });
           }
 
-          return h(LoginComponent, {
-            axes: PERFORMANCE_AXES,
-            summary,
-            onLoginSuccess: handleAuthSuccess,
-            onNavigate: setPage,
-          });
+          return h(WorkspaceErrorBoundary, null, currentView);
         }
 
         ReactDOMLib.createRoot(rootEl).render(h(App));
